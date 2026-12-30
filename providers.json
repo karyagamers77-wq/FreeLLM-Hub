@@ -1,0 +1,15 @@
+{
+  "providers": [
+    {"name": "groq", "base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY",
+     "models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"], "stream_usage": true},
+    {"name": "gemini", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY",
+     "models": ["gemini-3.8-flash"]},
+    {"name": "openrouter", "base_url": "https://openrouter.ai/api/v1", "key_env": "OPENROUTER_API_KEY",
+     "models": ["openrouter/free"], "stream_usage": true}
+  ],
+  "routes": {
+    "code": ["groq/openai/gpt-oss-120b", "gemini/gemini-3.8-flash", "openrouter/openrouter/free"],
+    "fast": ["groq/openai/gpt-oss-20b", "gemini/gemini-3.8-flash", "openrouter/openrouter/free"],
+    "long": ["gemini/gemini-3.8-flash", "openrouter/openrouter/free", "groq/openai/gpt-oss-120b"]
+  }
+}
