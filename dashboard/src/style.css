@@ -1,0 +1,29 @@
+:root { color-scheme: dark; --bg:#0e1013; --panel:#16191e; --line:#262b33; --text:#e6e8eb; --dim:#8b93a0; --accent:#6ea8fe; --bad:#ff7b72; --good:#56d364; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 "Segoe UI", system-ui, sans-serif; }
+#root { display:flex; min-height:100vh; }
+nav { width:180px; flex:none; border-right:1px solid var(--line); padding:16px 8px; }
+nav b { display:block; padding:0 8px 12px; }
+nav a { display:block; padding:7px 8px; border-radius:6px; color:var(--dim); text-decoration:none; }
+nav a[aria-current] { background:var(--panel); color:var(--text); }
+main { flex:1; min-width:0; padding:20px; }
+h1 { font-size:18px; margin:0 0 16px; }
+h2 { font-size:14px; color:var(--dim); margin:20px 0 8px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; }
+.card small { color:var(--dim); display:block; }
+.card strong { font-size:20px; overflow-wrap:anywhere; }
+progress { width:100%; accent-color:var(--accent); }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--dim); font-weight:500; }
+input, select, textarea, button { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:7px 10px; }
+button { cursor:pointer; }
+button:hover { border-color:var(--accent); }
+form { display:grid; gap:10px; max-width:640px; }
+label { display:grid; gap:4px; color:var(--dim); }
+pre { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; max-height:420px; white-space:pre-wrap; }
+.bad { color:var(--bad); } .good { color:var(--good); }
+.login { margin:auto; width:320px; }
+@media (max-width:700px) { #root { display:block; } nav { width:auto; display:flex; flex-wrap:wrap; border-right:0; border-bottom:1px solid var(--line); } nav b { width:100%; } }
