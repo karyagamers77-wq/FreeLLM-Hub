@@ -44,6 +44,8 @@ def main():
               "file created in current folder": (work / "hub-ok.txt").exists(),
               "model saw Roblox tools": '"Roblox_Studio_list_roblox_studios"' in seen,
               "model got short-answer rules": "Save tokens" in seen}
+    if "com.termux" in sys.prefix:  # no Studio on Android; OpenCode 2.x there did not offer the MCP tools
+        del checks["model saw Roblox tools"]
     print("\n".join(f"{'ok  ' if ok else 'FAIL'} {name}" for name, ok in checks.items()))
     if not all(checks.values()):
         print(out.stdout[-3000:], out.stderr[-3000:])

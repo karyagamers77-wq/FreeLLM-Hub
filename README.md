@@ -29,7 +29,8 @@ The router starts and stops with the chat. `/models` switches route, `Ctrl+C` qu
 `TERHUBUNG`, and `Tab` switches between the roles coding, layar, model3d, animasi, item and tester.
 Task Queue runs of OpenCode, Cline, Goose and Hermes get the same connection (Hermes needs its MCP extra:
 `pip install mcp` in its environment). Aider and mini-swe-agent have no MCP support here.
-Tested with a stand-in MCP server, not with real Roblox Studio. Screenshot work needs a model that reads images.
+Tested with a stand-in MCP server, not with real Roblox Studio. It works with OpenCode 1.x (what npm installs);
+OpenCode 2.x did not offer the Studio tools to the model in our test. Screenshot work needs a model that reads images.
 
 Answers and code are kept short by instructions given to the model; how well it follows them depends on the model.
 
