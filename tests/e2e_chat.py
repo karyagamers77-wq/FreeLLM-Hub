@@ -24,8 +24,11 @@ def main():
     if sys.platform == "win32":
         (tmp / "mcp.bat").write_text(f'@"{sys.executable}" "{fake}"\n')
         fake = tmp / "mcp.bat"
-    else:
-        fake.chmod(0o755)
+    else:  # Termux has no /usr/bin/env, so point the shebang at this interpreter
+        script = tmp / "fake_mcp"
+        script.write_text(f"#!{sys.executable}\n" + fake.read_text())
+        script.chmod(0o755)
+        fake = script
     threading.Thread(target=uvicorn.run, args=(mock_provider.app,), kwargs={"port": 8797, "log_level": "error"},
                      daemon=True).start()
     time.sleep(1)

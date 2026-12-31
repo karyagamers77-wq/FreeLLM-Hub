@@ -33,6 +33,11 @@ def main(names):
         if sys.platform == "win32":
             (tmp / "mcp.bat").write_text(f'@"{sys.executable}" "{fake}"\n')
             fake = tmp / "mcp.bat"
+        else:  # Termux has no /usr/bin/env, so point the shebang at this interpreter
+            script = tmp / "fake_mcp"
+            script.write_text(f"#!{sys.executable}\n" + fake.read_text())
+            script.chmod(0o755)
+            fake = script
         env["HUB_ROBLOX_MCP"] = str(fake)
     quiet = dict(cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     procs = [subprocess.Popen([sys.executable, "-m", "uvicorn", "tests.mock_provider:app", "--port", "8799"], **quiet),
