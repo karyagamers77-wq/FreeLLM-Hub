@@ -1,7 +1,7 @@
 name: termux
 on:
   push:
-    paths: [termux.sh, install-agents.sh, requirements.txt, "hub/**", "dashboard/**", .github/workflows/termux.yml]
+    paths: [termux.sh, install-agents.sh, requirements.txt, "hub/**", "tests/**", freellm.py, "dashboard/**", .github/workflows/termux.yml]
 permissions:
   contents: read
 jobs:
