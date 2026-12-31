@@ -166,3 +166,10 @@ def test_job_object_caps_memory_and_lowers_priority(tasks, monkeypatch, cfg):
         await drain(tasks)
         assert tasks.log_path(tid).read_text().split() == ["True", "capped"]
     asyncio.run(go())
+
+
+def test_guard_survives_hidden_cpu_stats(cfg, monkeypatch):
+    def denied(*a):
+        raise PermissionError
+    monkeypatch.setattr(psutil, "cpu_percent", denied)
+    assert Guard(cfg).sample()["cpu"] == 0.0

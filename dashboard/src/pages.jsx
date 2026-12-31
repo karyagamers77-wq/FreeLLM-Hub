@@ -76,7 +76,7 @@ export function Providers() {
       <p>Keys are read from <code>.env</code> and never sent to this page. Free tiers have quotas.</p>
       <Table rows={data} columns={[
         ["Provider", (p) => p.name], ["Base URL", (p) => p.base_url],
-        ["Keys", (p) => (p.keys ? p.keys : <span className="bad">none ({p.key_env})</span>)],
+        ["Keys", (p) => (p.keys === null ? "not needed" : p.keys ? p.keys : <span className="bad">none ({p.key_env})</span>)],
         ["Models", (p) => p.models.join(", ")],
         ["State", (p) => (p.cooldowns.length ? <span className="bad">{p.cooldowns[0].reason}</span> : "ok")],
       ]} />

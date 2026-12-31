@@ -30,12 +30,14 @@ def _token(path: Path) -> str:
 class Provider:
     name: str
     base_url: str
-    key_env: str
     models: list[str]
+    key_env: str = ""  # empty = the provider needs no key
     stream_usage: bool = False
 
     @property
     def keys(self) -> list[str]:
+        if not self.key_env:
+            return [""]
         return [k.strip() for k in os.environ.get(self.key_env, "").split(",") if k.strip()]
 
 

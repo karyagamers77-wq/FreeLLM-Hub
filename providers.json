@@ -5,11 +5,12 @@
     {"name": "gemini", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY",
      "models": ["gemini-3.8-flash"]},
     {"name": "openrouter", "base_url": "https://openrouter.ai/api/v1", "key_env": "OPENROUTER_API_KEY",
-     "models": ["openrouter/free"], "stream_usage": true}
+     "models": ["openrouter/free"], "stream_usage": true},
+    {"name": "pollinations", "base_url": "https://text.pollinations.ai/openai", "models": ["openai-fast"]}
   ],
   "routes": {
-    "code": ["groq/openai/gpt-oss-120b", "gemini/gemini-3.8-flash", "openrouter/openrouter/free"],
-    "fast": ["groq/openai/gpt-oss-20b", "gemini/gemini-3.8-flash", "openrouter/openrouter/free"],
-    "long": ["gemini/gemini-3.8-flash", "openrouter/openrouter/free", "groq/openai/gpt-oss-120b"]
+    "code": ["groq/openai/gpt-oss-120b", "gemini/gemini-3.8-flash", "openrouter/openrouter/free", "pollinations/openai-fast"],
+    "fast": ["groq/openai/gpt-oss-20b", "gemini/gemini-3.8-flash", "openrouter/openrouter/free", "pollinations/openai-fast"],
+    "long": ["gemini/gemini-3.8-flash", "openrouter/openrouter/free", "groq/openai/gpt-oss-120b", "pollinations/openai-fast"]
   }
 }

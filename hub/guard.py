@@ -17,11 +17,18 @@ if WINDOWS:
 class Guard:
     def __init__(self, cfg: Settings):
         self.cfg = cfg
-        psutil.cpu_percent()  # first call only primes the counter
+        self.cpu()  # first call only primes the counter
+
+    @staticmethod
+    def cpu() -> float:
+        try:
+            return psutil.cpu_percent()
+        except PermissionError:  # Android hides /proc/stat: the CPU limit is inactive there
+            return 0.0
 
     def sample(self) -> dict:
         mem = psutil.virtual_memory()
-        return {"cpu": psutil.cpu_percent(), "ram_total_mb": mem.total >> 20,
+        return {"cpu": self.cpu(), "ram_total_mb": mem.total >> 20,
                 "ram_used_mb": (mem.total - mem.available) >> 20, "ram_free_mb": mem.available >> 20}
 
     def blocked_reason(self, s: dict) -> str:

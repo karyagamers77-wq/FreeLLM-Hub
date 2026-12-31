@@ -16,6 +16,29 @@ use your data, and whether using several keys/accounts is allowed.
 4. Run `start.bat` (keep the window open). The dashboard opens at http://127.0.0.1:8787.
 5. `stop.bat` stops it, `diagnose.bat` prints what is installed and configured.
 
+## Android (Termux)
+
+Install Termux from F-Droid, then:
+
+```sh
+pkg install -y git
+git clone https://github.com/karyagamers77-wq/FreeLLM-Hub.git
+cd FreeLLM-Hub
+bash termux.sh
+.venv/bin/python -m hub
+```
+
+Open http://127.0.0.1:8787 and paste the token from `cat data/token.txt`. Keys go in `.env` (`nano .env`).
+Router and dashboard only: the agent integrations are not supported on Android, and the CPU limit is
+inactive where Android hides CPU statistics.
+
+## Without an API key
+
+The last fallback in every route is Pollinations' anonymous endpoint, so short chats work with no key.
+It is very limited (about one reply per 45 s, 16,000-character prompts), so coding agents will fail on it.
+Prompts are sent to that third party; do not send private code. Remove it from `providers.json` to disable.
+A free Groq, Gemini or OpenRouter key is much better.
+
 ## Agents (optional, install the ones you want)
 
 | Agent | Integration | Install | Note |

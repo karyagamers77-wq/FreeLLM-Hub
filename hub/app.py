@@ -117,7 +117,7 @@ def create_app(cfg: Settings, client=None, scheduler: bool = True) -> FastAPI:
     @app.get("/api/providers", dependencies=admin)
     def providers():
         cooling = router.cool.snapshot()
-        return [{"name": p.name, "base_url": p.base_url, "key_env": p.key_env, "keys": len(p.keys),
+        return [{"name": p.name, "base_url": p.base_url, "key_env": p.key_env, "keys": len(p.keys) if p.key_env else None,
                  "models": p.models, "cooldowns": [c for c in cooling if c["provider"] == p.name]}
                 for p in cfg.providers.values()]
 

@@ -53,7 +53,7 @@ def main(argv):
         print(f"Python {sys.version.split()[0]} on {sys.platform}; node: {shutil.which('node') or 'missing'}")
         print(f"Resources: {Guard(cfg).sample()}")
         for p in cfg.providers.values():
-            print(f"Provider {p.name}: {len(p.keys)} key(s) from {p.key_env}")
+            print(f"Provider {p.name}: " + (f"{len(p.keys)} key(s) from {p.key_env}" if p.key_env else "no key needed"))
         for a in agents.status():
             print(f"Agent {a['name']}: " + ("installed" if a["installed"] else
                   "not installed" if a["supported"] else "not supported on this OS"))

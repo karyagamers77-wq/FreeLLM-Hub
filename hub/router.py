@@ -98,7 +98,7 @@ class Router:
                 try:
                     request = self.client.build_request(
                         "POST", provider.base_url.rstrip("/") + "/chat/completions",
-                        json=payload, headers={"Authorization": f"Bearer {keys[idx]}"})
+                        json=payload, headers={"Authorization": f"Bearer {keys[idx]}"} if keys[idx] else {})
                     resp = await self.client.send(request, stream=True)
                     if not (body.get("stream") and resp.status_code < 300):
                         await resp.aread()

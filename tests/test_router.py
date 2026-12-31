@@ -104,3 +104,9 @@ def test_unknown_model_and_missing_keys(api, monkeypatch):
     assert api.post("/v1/chat/completions", headers=AGENT, json={**CHAT, "model": "nope"}).status_code == 404
     monkeypatch.delenv("A_KEY"), monkeypatch.delenv("B_KEY")
     assert post(api).status_code == 503
+
+
+def test_provider_without_key_sends_no_authorization(api, cfg, upstream):
+    cfg.providers["b"].key_env = ""
+    cfg.routes["code"] = ["b/m2"]
+    assert post(api).status_code == 200 and upstream.calls == [("b", "")]
