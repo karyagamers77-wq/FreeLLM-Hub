@@ -1,4 +1,4 @@
-"""python -m hub [start|stop|diagnose]"""
+"""python -m hub [start|stop|diagnose|chat]"""
 import json
 import logging
 import logging.handlers
@@ -39,9 +39,15 @@ def setup_logging(cfg):
 
 def main(argv):
     command = argv[0] if argv else "start"
+    if argv[:2] == ["chat", "keys"]:
+        from .chat import edit_keys
+        return edit_keys()
     cfg = load()
     local = f"http://127.0.0.1:{cfg.port}"
     auth = {"Authorization": f"Bearer {cfg.admin_token}"}
+    if command == "chat":
+        from .chat import chat
+        return chat(cfg, argv[1:])
     if command == "stop":
         try:
             httpx.post(local + "/api/shutdown", headers=auth, timeout=10, trust_env=False).raise_for_status()

@@ -136,7 +136,7 @@ def test_shutdown_keeps_task_for_later(tasks, monkeypatch):
 
 def test_agent_env_has_no_provider_keys(cfg, monkeypatch):
     monkeypatch.setattr(agents, "resolve", lambda name: [name])
-    monkeypatch.setattr(agents.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": "2.7.0"}))
+    monkeypatch.setattr(agents.opencode.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": "2.7.0"}))
     for name, agent in agents.AGENTS.items():
         if agents.WINDOWS and not agent.windows:
             continue

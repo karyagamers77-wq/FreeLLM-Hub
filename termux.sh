@@ -19,4 +19,6 @@ if [ ! -f .env ]; then
   echo "HUB_MIN_FREE_MB=512" >> .env
   echo "HUB_CRITICAL_FREE_MB=256" >> .env
 fi
-echo "Installed. Start with: .venv/bin/python -m hub"
+printf '#!%s/bin/sh\nexec "%s/.venv/bin/python" "%s/freellm.py" "$@"\n' "$PREFIX" "$PWD" "$PWD" > "$PREFIX/bin/freellm"
+chmod +x "$PREFIX/bin/freellm"
+echo "Installed. Chat: bash install-agents.sh, then: freellm keys, then: freellm"

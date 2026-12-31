@@ -3,12 +3,12 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+from . import opencode
 from .config import Settings
 
 WINDOWS = sys.platform == "win32"
@@ -52,16 +52,8 @@ def resolve(binary: str) -> list[str] | None:
 
 
 def _opencode(cfg, exe, prompt, ws, route, url, home):
-    conf = home / "opencode.json"
-    conf.write_text(json.dumps({"$schema": "https://opencode.ai/config.json", "provider": {"hub": {
-        "npm": "@ai-sdk/openai-compatible", "name": "FreeLLM-Hub",
-        "options": {"baseURL": url, "apiKey": "{env:HUB_AGENT_KEY}"},
-        "models": {route: {"name": route}}}}}))
-    version = subprocess.run([*exe, "--version"], capture_output=True, text=True, timeout=60).stdout
-    # 2.x runs a shared background service that would not see our env; the workspace is the process cwd.
-    standalone = [] if version.strip().lstrip("v").startswith("1.") else ["--standalone"]
-    return Run([[*exe, "run", *standalone, "--model", f"hub/{route}", "--auto", "--", prompt]],
-               {"OPENCODE_CONFIG": str(conf), "HUB_AGENT_KEY": cfg.agent_token})
+    env = opencode.write_config(cfg, home, [route], route)
+    return Run([[*exe, "run", *opencode.standalone_flag(exe), "--model", f"hub/{route}", "--auto", "--", prompt]], env)
 
 
 def _aider(cfg, exe, prompt, ws, route, url, home):

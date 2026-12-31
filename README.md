@@ -7,6 +7,30 @@ providers, a task queue that starts coding agents only when needed, a resource g
 or remove the tier. This is not unlimited free inference. Check each provider's terms, including how they
 use your data, and whether using several keys/accounts is allowed.
 
+## Terminal chat (like OpenCode, no web page)
+
+Windows (CMD or PowerShell):
+
+```
+powershell -c "irm https://raw.githubusercontent.com/karyagamers77-wq/FreeLLM-Hub/main/install.ps1 | iex"
+```
+
+Termux:
+
+```sh
+pkg install -y git && git clone https://github.com/karyagamers77-wq/FreeLLM-Hub.git && cd FreeLLM-Hub && bash termux.sh && bash install-agents.sh
+```
+
+Then, in a new terminal: `freellm keys` (add at least one API key), and `freellm` in your project folder.
+The router starts and stops with the chat. `/models` switches route, `Ctrl+C` quits.
+
+**Roblox Studio** (Windows, same PC): enable once in Studio: Assistant > Manage MCP Servers >
+*Enable Studio as MCP server*. Open Studio before `freellm`; it then connects automatically, prints
+`TERHUBUNG`, and `Tab` switches between the roles coding, layar, model3d, animasi, item and tester.
+Tested with a stand-in MCP server, not with real Roblox Studio. Screenshot work needs a model that reads images.
+
+Answers and code are kept short by instructions given to the model; how well it follows them depends on the model.
+
 ## Install (Windows)
 
 1. Install [Python 3.10+](https://www.python.org/downloads/) and [Node.js 20.19+](https://nodejs.org/).
