@@ -1,0 +1,17 @@
+name: probe
+on:
+  push:
+    branches: [agents]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - run: |
+          docker run --rm --privileged termux/termux-docker:aarch64 bash -c '
+            pkg update -y >/dev/null 2>&1; pkg install -y tur-repo >/dev/null 2>&1; pkg update -y >/dev/null 2>&1
+            apt-cache search . | grep -iE "^(opencode|goose|aider|cline|hermes|antigravity|mini-swe|codex|gemini|uv |python-(numpy|scipy|tiktoken|tokenizers|litellm|pydantic|jiter|orjson))"
+            echo --- ; apt-cache show opencode 2>/dev/null | head -12
+          '
