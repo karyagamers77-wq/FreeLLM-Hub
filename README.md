@@ -29,7 +29,8 @@ bash termux.sh
 ```
 
 Open http://127.0.0.1:8787 and paste the token from `cat data/token.txt`. Keys go in `.env` (`nano .env`).
-Router and dashboard only: the agent integrations are not supported on Android, and the CPU limit is
+Agents: `bash install-agents.sh` installs OpenCode (tested in a Termux container with a mock model).
+The other agents are not available on Android, and the CPU limit is
 inactive where Android hides CPU statistics.
 
 ## Without an API key
@@ -58,6 +59,8 @@ launched by the Hub; point it at the router yourself (below).
 aider 0.86.2, opencode 1.19, cline 3.0.77, goose 1.64.0, hermes 0.19.0, mini-swe-agent 3.1.0.
 Not tested with real providers. Windows results come only from the CI workflow; check its latest run.
 Rerun with `python -m tests.e2e_agents` (spends no tokens).
+
+On Windows, `install-agents.bat` installs OpenCode, Cline and Aider in one step.
 
 ## Use
 
