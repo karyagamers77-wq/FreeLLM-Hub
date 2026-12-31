@@ -141,6 +141,7 @@ def prepare(cfg: Settings, name: str, prompt: str, workspace: str, route: str) -
     run = agent.build(cfg, exe, prompt, workspace, route, url, home)
     hidden = cfg.secret_env_names()
     base = {k: v for k, v in os.environ.items() if k not in hidden}  # agents never get provider keys
-    run.env = {**base, "PYTHONUTF8": "1", "NO_PROXY": "127.0.0.1,localhost",
+    run.env = {**base, "PYTHONUTF8": "1", "PWD": workspace,  # some CLIs trust PWD over the real cwd
+           "NO_PROXY": "127.0.0.1,localhost",
                "no_proxy": "127.0.0.1,localhost", **run.env}
     return run
