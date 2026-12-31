@@ -3,6 +3,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -56,7 +57,10 @@ def _opencode(cfg, exe, prompt, ws, route, url, home):
         "npm": "@ai-sdk/openai-compatible", "name": "FreeLLM-Hub",
         "options": {"baseURL": url, "apiKey": "{env:HUB_AGENT_KEY}"},
         "models": {route: {"name": route}}}}}))
-    return Run([[*exe, "run", "--model", f"hub/{route}", "--dir", ws, "--auto", "--", prompt]],
+    version = subprocess.run([*exe, "--version"], capture_output=True, text=True, timeout=60).stdout
+    # 2.x runs a shared background service that would not see our env; the workspace is the process cwd.
+    standalone = [] if version.strip().lstrip("v").startswith("1.") else ["--standalone"]
+    return Run([[*exe, "run", *standalone, "--model", f"hub/{route}", "--auto", "--", prompt]],
                {"OPENCODE_CONFIG": str(conf), "HUB_AGENT_KEY": cfg.agent_token})
 
 
