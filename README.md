@@ -49,6 +49,7 @@ A free Groq, Gemini or OpenRouter key is much better.
 | Goose | CLI (`goose run`) | [release download](https://github.com/aaif-goose/goose/releases) | add to PATH |
 | Hermes Agent | CLI (`hermes chat`) | [official instructions](https://github.com/NousResearch/hermes-agent) | |
 | SWE-agent | `mini` (mini-swe-agent) | `uv tool install mini-swe-agent` | **Linux/macOS only**, disabled on Windows |
+| Antigravity | CLI (`agy -p`) | [official instructions](https://antigravity.google/docs/getting-started/) | **does not use the router**: run `agy` once to sign in; uses your Google quota; untested |
 
 The full SWE-agent is not integrated: it needs a container runtime. The Cline VS Code extension is not
 launched by the Hub; point it at the router yourself (below).

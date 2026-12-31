@@ -97,6 +97,11 @@ def _mini(cfg, exe, prompt, ws, route, url, home):
                 "MSWEA_COST_TRACKING": "ignore_errors", "MSWEA_GLOBAL_CONFIG_DIR": str(home)})
 
 
+def _antigravity(cfg, exe, prompt, ws, route, url, home):
+    # Signs in with the user's Google account; it has no custom endpoint, so the router and route are unused.
+    return Run([[*exe, "--dangerously-skip-permissions", f"--print={prompt}"]], {})
+
+
 AGENTS = {a.name: a for a in [
     Agent("opencode", "opencode", "CLI", _opencode, "npm install -g opencode-ai"),
     Agent("hermes", "hermes", "CLI", _hermes, "See https://github.com/NousResearch/hermes-agent"),
@@ -105,6 +110,8 @@ AGENTS = {a.name: a for a in [
     Agent("cline", "cline", "CLI (VS Code extension: configure by hand)", _cline, "npm install -g cline"),
     Agent("swe-agent", "mini", "CLI (mini-swe-agent)", _mini, "uv tool install mini-swe-agent",
           "Runs bash commands: Linux/macOS only, so disabled on Windows.", windows=False),
+    Agent("antigravity", "agy", "CLI (own Google login, bypasses the router)", _antigravity,
+          "See https://antigravity.google/docs/getting-started/", "Run `agy` once and sign in before the first task."),
 ]}
 
 

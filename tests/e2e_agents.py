@@ -39,7 +39,7 @@ def main(names):
                 break
             except httpx.HTTPError:
                 time.sleep(0.1)
-        installed = [a["name"] for a in agents.status() if a["installed"]]
+        installed = [a["name"] for a in agents.status() if a["installed"] and a["name"] != "antigravity"]  # needs a Google login
         for name in names or installed:
             before = api.get("/api/status").json()["tokens"]["n"]
             tid = api.post("/api/tasks", json={"agent": name, "workspace": name, "timeout": 240,

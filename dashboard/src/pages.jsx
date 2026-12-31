@@ -99,7 +99,7 @@ export function Agents() {
   return <Table rows={data} columns={[
     ["Agent", (a) => a.name], ["Integration", (a) => a.kind],
     ["Status", (a) => (a.installed ? <span className="good">installed</span> : a.supported ? "not installed" : <span className="bad">not supported here</span>)],
-    ["Install / note", (a) => a.note || a.install],
+    ["Install / note", (a) => (a.installed ? a.note : a.note + " " + a.install)],
   ]} />;
 }
 
