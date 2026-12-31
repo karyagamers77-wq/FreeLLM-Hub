@@ -53,8 +53,9 @@ def resolve(binary: str) -> list[str] | None:
 
 
 def _opencode(cfg, exe, prompt, ws, route, url, home):
-    env = opencode.write_config(cfg, home, [route], route)
-    return Run([[*exe, "run", *opencode.standalone_flag(exe), "--model", f"hub/{route}", "--auto", "--", prompt]], env)
+    v1 = opencode.is_v1(exe)
+    env = opencode.write_config(cfg, home, [route], route, v1)
+    return Run([[*exe, "run", *([] if v1 else ["--standalone"]), "--model", f"hub/{route}", "--auto", "--", prompt]], env)
 
 
 def _aider(cfg, exe, prompt, ws, route, url, home):

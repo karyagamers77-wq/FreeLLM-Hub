@@ -78,7 +78,7 @@ def roblox_studios(command: list[str], timeout: float = 20) -> str | None:
     return None
 
 
-def write_config(cfg: Settings, home: Path, models: list[str], default: str) -> dict[str, str]:
+def write_config(cfg: Settings, home: Path, models: list[str], default: str, v1: bool) -> dict[str, str]:
     """Write opencode.json into `home` and return the env vars that make OpenCode use it."""
     home.mkdir(parents=True, exist_ok=True)
     roblox = roblox_command()
@@ -96,7 +96,8 @@ def write_config(cfg: Settings, home: Path, models: list[str], default: str) -> 
     if "fast" in models:
         conf["small_model"] = "hub/fast"
     if roblox:
-        conf["mcp"] = {"Roblox_Studio": {"type": "local", "command": roblox, "enabled": True}}
+        server = {"Roblox_Studio": {"type": "local", "command": roblox}}
+        conf["mcp"] = server if v1 else {"servers": server}
         conf["agent"] = {name: {"mode": "primary", "description": task,
                                 "prompt": f"{task}\n{ROBLOX_NOTE}{CONCISE}"} for name, task in ROLES.items()}
     path = home / "opencode.json"
@@ -104,7 +105,7 @@ def write_config(cfg: Settings, home: Path, models: list[str], default: str) -> 
     return {"OPENCODE_CONFIG": str(path), "HUB_AGENT_KEY": cfg.agent_token}
 
 
-def standalone_flag(exe: list[str]) -> list[str]:
-    """2.x runs a shared background service that would not see our env."""
+def is_v1(exe: list[str]) -> bool:
+    """1.x and 2.x differ: 2.x needs --standalone (its shared service would not see our env) and mcp.servers."""
     version = subprocess.run([*exe, "--version"], capture_output=True, text=True, timeout=60).stdout
-    return [] if version.strip().lstrip("v").startswith("1.") else ["--standalone"]
+    return version.strip().lstrip("v").startswith("1.")

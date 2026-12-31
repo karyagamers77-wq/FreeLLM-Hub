@@ -52,11 +52,12 @@ def chat(cfg: Settings, args: list[str]) -> int:
 
     started = None if _up(cfg) else _start_hub(cfg)
     try:
-        env = opencode.write_config(cfg, cfg.data / "chat", list(cfg.routes), "code")
+        v1 = opencode.is_v1(exe)
+        env = opencode.write_config(cfg, cfg.data / "chat", list(cfg.routes), "code", v1)
         hidden = cfg.secret_env_names()
         env = {**{k: v for k, v in os.environ.items() if k not in hidden}, "PWD": os.getcwd(),
                "NO_PROXY": "127.0.0.1,localhost", "no_proxy": "127.0.0.1,localhost", **env}
-        flag = opencode.standalone_flag(exe)
+        flag = [] if v1 else ["--standalone"]
         if args[:1] == ["run"]:  # one-shot: freellm run "..."
             args = ["run", *flag, "--auto", *args[1:]]
         else:
