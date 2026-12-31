@@ -1,7 +1,7 @@
 name: termux
 on:
   push:
-    paths: [termux.sh, requirements.txt, "hub/**", "dashboard/**", .github/workflows/termux.yml]
+    paths: [termux.sh, install-agents.sh, requirements.txt, "hub/**", "dashboard/**", .github/workflows/termux.yml]
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,8 @@ jobs:
           docker run --rm --privileged -v "$PWD:/src:ro" termux/termux-docker:aarch64 bash -ec '
             cp -r /src $HOME/hub; cd $HOME/hub
             bash termux.sh
+            bash install-agents.sh
+            .venv/bin/python -m tests.e2e_agents opencode
             .venv/bin/python -m hub &
             sleep 8
             curl -fsS http://127.0.0.1:8787/ | grep FreeLLM-Hub

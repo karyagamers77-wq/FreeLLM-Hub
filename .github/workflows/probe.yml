@@ -5,13 +5,16 @@ on:
 permissions:
   contents: read
 jobs:
-  probe:
+  mini:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          docker run --rm --privileged termux/termux-docker:aarch64 bash -c '
-            pkg update -y >/dev/null 2>&1; pkg install -y tur-repo >/dev/null 2>&1; pkg update -y >/dev/null 2>&1
-            apt-cache search . | grep -iE "^(opencode|goose|aider|cline|hermes|antigravity|mini-swe|codex|gemini|uv |python-(numpy|scipy|tiktoken|tokenizers|litellm|pydantic|jiter|orjson))"
-            echo --- ; apt-cache show opencode 2>/dev/null | head -12
+          docker run --rm --privileged -v "$PWD:/src:ro" termux/termux-docker:aarch64 bash -ec '
+            cp -r /src $HOME/hub; cd $HOME/hub
+            bash termux.sh >/dev/null 2>&1
+            export ANDROID_API_LEVEL=24
+            .venv/bin/pip install -q mini-swe-agent 2>&1 | tail -15
+            PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m tests.e2e_agents swe-agent
           '
