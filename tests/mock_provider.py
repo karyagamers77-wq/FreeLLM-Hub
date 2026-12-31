@@ -40,6 +40,14 @@ def decide(body):
     return "hub-ok.txt\n```\nhub-ok\n```\n", None
 
 
+@app.get("/saw-roblox")
+def saw_roblox():
+    """Did any request since the last call offer the Roblox MCP tool to the model?"""
+    found = any("list_roblox_studios" in json.dumps(b.get("tools", [])) for b in SEEN)
+    SEEN.clear()
+    return {"saw": found}
+
+
 @app.post("/v1/chat/completions")
 async def chat(request: Request):
     body = await request.json()

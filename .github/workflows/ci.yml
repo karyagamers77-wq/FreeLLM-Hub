@@ -30,6 +30,15 @@ jobs:
           call install-agents.bat || exit /b 1
           set "PATH=%USERPROFILE%\.local\bin;%PATH%"
           .venv\Scripts\python -m tests.e2e_agents opencode cline aider
+      - name: one-step install, terminal chat and Roblox MCP
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:FREELLM_DIR = "$PWD"
+          ./install.ps1
+          .venv\Scripts\python -m tests.e2e_chat
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .venv\Scripts\python -m tests.e2e_agents opencode cline --roblox
       - name: real agents against the mock provider
         run: |
           npm install -g opencode-ai cline

@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import shlex
 import shutil
 import sys
 from dataclasses import dataclass
@@ -64,7 +65,10 @@ def _aider(cfg, exe, prompt, ws, route, url, home):
 
 
 def _goose(cfg, exe, prompt, ws, route, url, home):
-    return Run([[*exe, "run", "--no-session", f"--text={prompt}"]],
+    roblox = opencode.roblox_command()
+    # Goose splits this like a shell, so Windows paths need forward slashes and quoting.
+    extension = ["--with-extension", "Roblox_Studio:" + shlex.join(c.replace("\\", "/") for c in roblox)] if roblox else []
+    return Run([[*exe, "run", "--no-session", *extension, f"--text={prompt}"]],
                {"GOOSE_PROVIDER": "openai", "GOOSE_MODEL": route, "OPENAI_HOST": url.removesuffix("/v1"),
                 "OPENAI_API_KEY": cfg.agent_token, "GOOSE_MODE": "auto", "GOOSE_DISABLE_KEYRING": "1",
                 "GOOSE_PATH_ROOT": str(home)})
@@ -72,6 +76,11 @@ def _goose(cfg, exe, prompt, ws, route, url, home):
 
 def _cline(cfg, exe, prompt, ws, route, url, home):
     dirs = ["--config", str(home / "config"), "--data-dir", str(home / "data")]
+    roblox = opencode.roblox_command()
+    settings = home / "data" / "settings"
+    settings.mkdir(parents=True, exist_ok=True)
+    servers = {"Roblox_Studio": {"transport": {"type": "stdio", "command": roblox[0], "args": roblox[1:]}}} if roblox else {}
+    (settings / "cline_mcp_settings.json").write_text(json.dumps({"mcpServers": servers}))  # Hub-private dir
     return Run([[*exe, "auth", "--provider", "openai-compatible", "--apikey", cfg.agent_token,
                  "--modelid", route, "--baseurl", url, *dirs],
                 [*exe, *dirs, "-P", "openai-compatible", "-m", route, "-c", ws, "--auto-approve", "true",
@@ -79,8 +88,11 @@ def _cline(cfg, exe, prompt, ws, route, url, home):
 
 
 def _hermes(cfg, exe, prompt, ws, route, url, home):
-    (home / "config.yaml").write_text(json.dumps({"model": {  # JSON is valid YAML
-        "provider": "custom", "default": route, "base_url": url, "api_key": "${HUB_AGENT_KEY}"}}))
+    conf = {"model": {"provider": "custom", "default": route, "base_url": url, "api_key": "${HUB_AGENT_KEY}"}}
+    if roblox := opencode.roblox_command():  # needs Hermes' MCP extra
+        conf["mcp_servers"] = {"Roblox_Studio": {"command": roblox[0], "args": roblox[1:], "env": {
+            "LOCALAPPDATA": os.environ.get("LOCALAPPDATA", "")}}}
+    (home / "config.yaml").write_text(json.dumps(conf))  # JSON is valid YAML
     return Run([[*exe, "chat", "--yolo", "-Q", f"--query={prompt}"]],
                {"HERMES_HOME": str(home), "HUB_AGENT_KEY": cfg.agent_token})
 

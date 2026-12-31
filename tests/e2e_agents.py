@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def main(names):
+    roblox = "--roblox" in names  # also require that the model is offered the (fake) Roblox MCP tool
+    names = [n for n in names if n != "--roblox"]
     tmp = Path(tempfile.mkdtemp())
     (tmp / "providers.json").write_text(json.dumps({
         "providers": [{"name": "mock", "base_url": "http://127.0.0.1:8799/v1", "key_env": "MOCK_KEY", "models": ["m"]}],
@@ -26,6 +28,12 @@ def main(names):
            "HUB_DATA_DIR": str(tmp / "data"), "HUB_WORKSPACES": str(tmp / "ws"), "HUB_PORT": "8798",
            "HUB_TOKEN": "e2e-admin-token-1234567890", "HUB_MIN_FREE_MB": "256", "HUB_MAX_CPU": "100",
            "HUB_AGENT_MEM_MB": "0"}
+    if roblox:
+        fake = ROOT / "tests" / "fake_roblox_mcp.py"
+        if sys.platform == "win32":
+            (tmp / "mcp.bat").write_text(f'@"{sys.executable}" "{fake}"\n')
+            fake = tmp / "mcp.bat"
+        env["HUB_ROBLOX_MCP"] = str(fake)
     quiet = dict(cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     procs = [subprocess.Popen([sys.executable, "-m", "uvicorn", "tests.mock_provider:app", "--port", "8799"], **quiet),
              subprocess.Popen([sys.executable, "-m", "hub"], **quiet)]
@@ -51,6 +59,10 @@ def main(names):
             calls = api.get("/api/status").json()["tokens"]["n"] - before
             made = (tmp / "ws" / name / "hub-ok.txt").exists()
             results[name] = task["status"] == "done" and calls > 0 and made
+            saw = httpx.get("http://127.0.0.1:8799/saw-roblox", trust_env=False).json()["saw"]
+            if roblox:
+                results[name] = results[name] and saw
+                print(f"{name}: roblox_tools_offered={saw}")
             print(f"{name}: status={task['status']} model_calls={calls} file_created={made} {task['note']}")
             if not results[name]:
                 print(api.get(f"/api/tasks/{tid}/log").json()["log"][-3000:])

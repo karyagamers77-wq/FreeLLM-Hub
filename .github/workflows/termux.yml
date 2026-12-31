@@ -17,6 +17,7 @@ jobs:
             bash termux.sh
             bash install-agents.sh
             .venv/bin/python -m tests.e2e_agents opencode
+            .venv/bin/python -m tests.e2e_chat
             .venv/bin/python -m hub &
             sleep 8
             curl -fsS http://127.0.0.1:8787/ | grep FreeLLM-Hub
