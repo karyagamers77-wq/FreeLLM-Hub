@@ -34,8 +34,8 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $env:FREELLM_DIR = "$PWD"
-          ./install.ps1
+          cmd /c "pasang.bat < nul"
+          $env:Path += ";$HOME\.freellm\bin"
           .venv\Scripts\python -m tests.e2e_chat
           if ($LASTEXITCODE -ne 0) { exit 1 }
           .venv\Scripts\python -m tests.e2e_agents opencode cline --roblox
